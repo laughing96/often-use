@@ -18,3 +18,27 @@ sudo bpftool prog list
 sudo bpftool prog show id 157
 sudo bpftool prog dump xlated id 157
 
+
+## debug
+查看 bpf_printk
+sudo cat /sys/kernel/debug/tracing/trace_pipe
+
+
+## other
+%p 指针打印
+%pI4 直接打印成点分十进制
+
+family =2 是IPV4
+
+inet_ntop net to presentation 
+bpf_ntohs 端口转化
+bpf_ntohl 地址转化 bpf 不转, 用户态转
+
+bpf_probe_read_kernel vs bpf_probe_read_user
+
+tcp_v4_connect(sock *sk, struct sockaddr_unsigned *uaddr, int addr_len)
+都是内核态的数据
+
+
+## proc
+/proc/processid/maps 使用到的32位虚拟地址 较小的是用户态
